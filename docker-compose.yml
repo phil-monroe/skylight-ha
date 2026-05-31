@@ -1,0 +1,14 @@
+services:
+  skylight-bridge:
+    build: ./skylight-bridge
+    # Or use a pre-built image:
+    # image: ghcr.io/phil-monroe/skylight-ha/skylight-bridge:latest
+    restart: unless-stopped
+    ports:
+      - "3742:3742"
+    environment:
+      SKYLIGHT_EMAIL: ${SKYLIGHT_EMAIL}
+      SKYLIGHT_PASSWORD: ${SKYLIGHT_PASSWORD}
+      SKYLIGHT_FRAME_ID: ${SKYLIGHT_FRAME_ID}
+      BRIDGE_API_KEY: ${BRIDGE_API_KEY}
+      LOG_LEVEL: ${LOG_LEVEL:-info}

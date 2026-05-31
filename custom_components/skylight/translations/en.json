@@ -1,0 +1,53 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Skylight Bridge",
+        "description": "Enter the URL and API key for your skylight-bridge service.",
+        "data": {
+          "bridge_url": "Bridge URL",
+          "api_key": "API Key",
+          "poll_interval": "Poll interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the bridge. Check the URL and API key."
+    },
+    "abort": {
+      "already_configured": "Skylight is already configured."
+    }
+  },
+  "services": {
+    "upsert_chore": {
+      "name": "Upsert chore",
+      "description": "Create or update a chore by title and optional assignee name.",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": "Chore title (used for lookup and creation)."
+        },
+        "assignee_name": {
+          "name": "Assignee name",
+          "description": "Family member name to assign the chore to."
+        },
+        "completed": {
+          "name": "Completed",
+          "description": "Mark the chore complete (true) or pending (false)."
+        },
+        "points": {
+          "name": "Points",
+          "description": "Reward points (applied on create only)."
+        },
+        "due_date": {
+          "name": "Due date",
+          "description": "Due date in YYYY-MM-DD format (applied on create only)."
+        }
+      }
+    },
+    "get_family_members": {
+      "name": "Get family members",
+      "description": "Return the list of assignable family members from Skylight."
+    }
+  }
+}

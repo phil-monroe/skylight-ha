@@ -1,0 +1,10 @@
+{
+  "domain": "skylight",
+  "name": "Skylight",
+  "version": "1.0.0",
+  "documentation": "https://github.com/phil-monroe/skylight-ha",
+  "requirements": ["httpx>=0.27.0"],
+  "iot_class": "cloud_polling",
+  "config_flow": true,
+  "codeowners": ["@phil-monroe"]
+}
